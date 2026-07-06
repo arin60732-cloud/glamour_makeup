@@ -1,0 +1,45 @@
+name: CI/CD Test
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    name: PHPUnit Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          tools: composer:v2
+          coverage: none
+
+      - name: Validate composer.json
+        run: composer validate --strict
+
+      - name: Install dependencies
+        run: composer install --no-interaction --prefer-dist --no-progress
+
+      - name: Check PHP syntax all files
+        run: |
+          find . -name "*.php" -not -path "./vendor/*" -not -path "./.git/*" \
+            -not -path "./tests/*" -exec php -l {} \;
+
+      - name: Run PHPUnit tests
+        run: vendor/bin/phpunit
+
+      - name: Notify on failure
+        if: failure()
+        run: |
+          echo "============================================"
+          echo "  CI/CD TESTS FAILED"
+          echo "  Action: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          echo "============================================"

@@ -1,0 +1,23 @@
+{
+    "name": "glamour_makeup/app",
+    "description": "Glamour Makeup - MUA Booking Website",
+    "type": "project",
+    "require": {
+        "php": ">=8.0"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.0"
+    },
+    "autoload": {
+        "classmap": [
+            "config/",
+            "includes/",
+            "api/",
+            "admin/"
+        ]
+    },
+    "scripts": {
+        "test": "phpunit",
+        "test-coverage": "phpunit --coverage-text"
+    }
+}

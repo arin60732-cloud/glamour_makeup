@@ -43,50 +43,146 @@
 # ════════════════════════════════════════════════════════════════════════════════════
 #
 # Aturan ini mengikat semua model AI yang berkontribusi pada repositori ini.
-# Setiap perubahan kode WAJIB mengikuti siklus berikut:
+# Setiap perubahan kode WAJIB mengikuti siklus berikut secara ketat:
 #
-# ┌─────────────────────────────────────────────────────────────────────────┐
-# │                      AI DEVELOPMENT WORKFLOW                           │
-# ├─────────────────────────────────────────────────────────────────────────┤
-# │                                                                         │
-# │   STEP 1: UPDATE KODE                                                    │
-# │   ├── Lakukan perubahan kode di localhost (XAMPP)                      │
-# │   ├── Patuhi standar kode yang sudah ada (konvensi file, library)       │
-# │   └── JANGAN commit sebelum lolos pengujian lokal                      │
-# │                                                                         │
-# │   STEP 2: TEST LOKAL (localhost)                                        │
-# │   ├── Jalankan semua test yang tersedia                                 │
-# │   ├── Pastikan tidak ada error / regression                            │
-# │   └── Jika GAGAL → perbaiki kode → ulangi Step 1                      │
-# │                                                                         │
-# │   STEP 3: COMMIT & PUSH KE GITHUB                                       │
-# │   ├── Stage hanya file yang dimaksud (tidak ada file sampah)            │
-# │   ├── Tulis commit message yang jelas & sesuai konvensi proyek          │
-# │   ├── Push ke branch yang benar                                         │
-# │   └── JANGAN commit secrets, credentials, atau file besar               │
-# │                                                                         │
-# │   STEP 4: CI/CD AUTO TEST (GitHub Actions)                              │
-# │   ├── Setelah push, CI/CD akan otomatis menjalankan test                │
-# │   ├── Pantau hasil test di GitHub                                      │
-# │   └── Jika GAGAL → lanjut ke Step 5                                   │
-# │                                                                         │
-# │   STEP 5: ANALISA & PERBAIKI                                            │
-# │   ├── Analisa log error dari CI/CD                                      │
-# │   ├── Identifikasi penyebab kegagalan                                   │
-# │   ├── Perbaiki kode di localhost                                        │
-# │   └── Kembali ke Step 2 (test lokal ulang)                              │
-# │                                                                         │
-# └─────────────────────────────────────────────────────────────────────────┘
+# ============================================================================
+#                      AI DEVELOPMENT WORKFLOW (DETAIL)
+# ============================================================================
 #
-# ATURAN TAMBAHAN:
-# 1. Setiap AI WAJIB membaca file ini sebelum memulai perubahan apa pun
-# 2. DILARANG menambahkan komentar tidak perlu ke file produksi
-# 3. DILARANG membuat dependensi/library baru tanpa persetujuan
-# 4. Setiap perubahan HARUS bisa dijalankan di XAMPP (localhost)
-# 5. Tes lokal HARUS lolos 100% sebelum push
-# 6. Jika CI/CD gagal, penyebab HARUS dianalisa dan diperbaiki
-# 7. Jangan menggunakan emoji di file kecuali diminta
-# 8. Patuhi struktur direktori yang sudah ada
+#   ┌─────────────────────────────────────────────────────────────────────┐
+#   │  SIKLUS UTAMA (WAJIB DIIKUTI SETIAP PERUBAHAN KODE)               │
+#   │                                                                     │
+#   │  1. UPDATE KODE di localhost (XAMPP)                                │
+#   │     → Patuhi konvensi kode & struktur direktori                     │
+#   │     → JANGAN tambah komentar tidak perlu ke file produksi           │
+#   │     → JANGAN buat dependensi/library baru tanpa persetujuan         │
+#   │     → JANGAN commit secrets, credentials, atau file besar           │
+#   │     ↓                                                               │
+#   │  2. TEST LOKAL                                                      │
+#   │     → Jalankan semua test suite:                                    │
+#   │       C:\xampp\php\php vendor/bin/phpunit                           │
+#   │     → JALANKAN JUGA test manual di browser (api/test.php)           │
+#   │     → Pastikan 0 error, 0 failure                                   │
+#   │     ┌─ Jika GAGAL → analisa output → perbaiki kode → kembali ke 1  │
+#   │     ↓                                                               │
+#   │  3. STAGE & COMMIT                                                  │
+#   │     → git status — periksa file yang berubah                        │
+#   │     → git diff — review perubahan                                   │
+#   │     → git add [file-spesifik] — jangan git add . sembarangan        │
+#   │     → git commit -m "type: deskripsi jelas (ref #issue)"            │
+#   │     ↓                                                               │
+#   │  4. PUSH KE GITHUB                                                  │
+#   │     → git push origin [branch]                                      │
+#   │     → Push akan OTOMATIS memicu GitHub Actions (CI/CD)              │
+#   │     ↓                                                               │
+#   │  5. PANTAU CI/CD DI GITHUB                                          │
+#   │     → Buka https://github.com/arin60732-cloud/glamour_makeup/actions │
+#   │     → Tunggu workflow selesai (≈1-3 menit)                          │
+#   │     ┌─ Jika GAGAL (❌) → lanjut ke Step 6                          │
+#   │     ↓                                                               │
+#   │  6. ANALISA KEGAGALAN CI/CD                                         │
+#   │     → Klik workflow run yang gagal di GitHub Actions                │
+#   │     → Buka job → buka step yang error                               │
+#   │     → Baca log output — cari "FAILED", "ERROR", stack trace         │
+#   │     → Identifikasi: apakah error di kode? test? konfigurasi?        │
+#   │     → Jika error di kode:                                           │
+#   │       a. Perbaiki kode di localhost (XAMPP)                         │
+#   │       b. Test lokal ulang: php vendor/bin/phpunit                   │
+#   │       c. Jika LOLOS → git add + git commit + git push              │
+#   │       d. CI/CD akan jalan ulang OTOMATIS                           │
+#   │     → Jika error di konfigurasi/test: perbaiki, push ulang          │
+#   │     └─ Ulangi sampai CI/CD LOLOS (✅)                              │
+#   │                                                                     │
+#   └─────────────────────────────────────────────────────────────────────┘
+#
+# ============================================================================
+# DIAGRAM ALIR (FLOWCHART)
+# ============================================================================
+#
+#   ┌──────────────┐
+#   │ UPDATE KODE   │ ←───┐
+#   │ (localhost)   │     │
+#   └──────┬───────┘     │
+#          ▼             │
+#   ┌──────────────┐     │
+#   │ TEST LOKAL    │     │
+#   │ phpunit       │     │
+#   └──────┬───────┘     │
+#          │             │
+#     ┌────┴────┐        │
+#     ▼         ▼        │
+#   LOLOS     GAGAL ─────┘
+#     │
+#     ▼
+#   ┌──────────────┐
+#   │ COMMIT & PUSH │
+#   │ ke GitHub     │
+#   └──────┬───────┘
+#          ▼
+#   ┌──────────────┐
+#   │ CI/CD AUTO   │
+#   │ TEST (Actions)│
+#   └──────┬───────┘
+#          │
+#     ┌────┴────┐
+#     ▼         ▼
+#   LOLOS     GAGAL
+#     │         │
+#     ▼         ▼
+#   ✅ SELESAI  ┌──────────────┐
+#              │ ANALISA LOG  │
+#              │ CI/CD        │
+#              └──────┬───────┘
+#                     ▼
+#              ┌──────────────┐
+#              │ PERBAIKI KODE│────→ (kembali ke TEST LOKAL)
+#              │ (localhost)  │
+#              └──────────────┘
+#
+# ============================================================================
+# ATURAN TAMBAHAN
+# ============================================================================
+#
+# 1.  WAJIB BACA aturan ini sebelum memulai perubahan apa pun
+# 2.  DILARANG menambahkan komentar tidak perlu ke file produksi
+# 3.  DILARANG membuat dependensi/library baru tanpa persetujuan
+# 4.  DILARANG commit file sampah (node_modules/, vendor/, .log, .env)
+#      → .gitignore sudah disediakan, patuhi isinya
+# 5.  Tes lokal HARUS lolos 100% (0 failure, 0 error) SEBELUM push
+# 6.  Jika CI/CD gagal, penyebab HARUS dianalisa dari log Actions
+#      dan diperbaiki — jangan push ulang tanpa analisa
+# 7.  Commit message WAJIB jelas: "type: deskripsi singkat"
+#      Contoh: "feat: tambah fitur booking", "fix: perbaiki validasi input"
+# 8.  Jangan menggunakan emoji di file kecuali diminta
+# 9.  Patuhi struktur direktori yang sudah ada
+# 10. Setiap push WAJIB memicu CI/CD — jika tidak jalan, periksa
+#     .github/workflows/test.yml
+# 11. WAJIB cek status CI/CD di GitHub setelah setiap push —
+#     jangan tinggalkan commit dengan CI/CD merah (❌)
+# 12. Jika CI/CD gagal karena kode: perbaiki → test lokal → push ulang
+#     JANGAN skip test lokal langsung push
+# 13. Konvensi branch:
+#      - main → production (dilindungi, wajib CI/CD lolos)
+#      - feature/* → untuk fitur baru
+#      - fix/* → untuk perbaikan bug
+# 14. WAJIB pull sebelum push jika bekerja di branch bersama:
+#      git pull origin [branch] --rebase
+# 15. File konfigurasi database ada di config/database.php —
+#     JANGAN commit kredensial asli, gunakan .env pattern jika perlu
+# 16. Tes PHPUnit akan otomatis dijalankan di GitHub Actions
+#     setiap kali ada push/pull_request ke branch main
+# ============================================================================
+# LOKASI PENTING UNTUK AI
+# ============================================================================
+#
+#   - AGENT.py        → Aturan AI workflow (file ini)
+#   - .gitignore      → Daftar file yang dikecualikan dari git
+#   - composer.json   → Dependency PHP + PHPUnit
+#   - phpunit.xml.dist→ Konfigurasi PHPUnit
+#   - tests/          → Semua file test PHPUnit
+#   - .github/workflows/test.yml → Konfigurasi GitHub Actions CI/CD
+#   - config/database.php → Koneksi database (JANGAN commit kredensial asli)
+#
 # ════════════════════════════════════════════════════════════════════════════════════"""
 
 import json
