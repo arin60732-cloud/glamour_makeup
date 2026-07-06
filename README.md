@@ -1,3 +1,4 @@
+Arina Ifati - 101230020
 # Glamour Makeup
 
 [![CI/CD Test](https://github.com/arin60732-cloud/glamour_makeup/actions/workflows/test.yml/badge.svg)](https://github.com/arin60732-cloud/glamour_makeup/actions/workflows/test.yml)
