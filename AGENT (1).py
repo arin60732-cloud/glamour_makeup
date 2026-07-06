@@ -13,6 +13,7 @@
 ║  ✅ Full documentation (inline)                                           ║
 ║  ✅ Usage examples                                                         ║
 ║  ✅ Interactive CLI                                                        ║
+║  ✅ AI Development Workflow Rules (untuk semua model AI)                   ║
 ║                                                                            ║
 ║  STATUS: PRODUCTION-READY                                                 ║
 ║  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  ║
@@ -36,7 +37,57 @@
 ║  3. Use: from agent_v3_complete import AgentV3                            ║
 ║                                                                            ║
 ╚════════════════════════════════════════════════════════════════════════════╝
-"""
+
+# ════════════════════════════════════════════════════════════════════════════════════
+# AI DEVELOPMENT WORKFLOW RULES — WAJIB DIPATUI SEMUA MODEL AI
+# ════════════════════════════════════════════════════════════════════════════════════
+#
+# Aturan ini mengikat semua model AI yang berkontribusi pada repositori ini.
+# Setiap perubahan kode WAJIB mengikuti siklus berikut:
+#
+# ┌─────────────────────────────────────────────────────────────────────────┐
+# │                      AI DEVELOPMENT WORKFLOW                           │
+# ├─────────────────────────────────────────────────────────────────────────┤
+# │                                                                         │
+# │   STEP 1: UPDATE KODE                                                    │
+# │   ├── Lakukan perubahan kode di localhost (XAMPP)                      │
+# │   ├── Patuhi standar kode yang sudah ada (konvensi file, library)       │
+# │   └── JANGAN commit sebelum lolos pengujian lokal                      │
+# │                                                                         │
+# │   STEP 2: TEST LOKAL (localhost)                                        │
+# │   ├── Jalankan semua test yang tersedia                                 │
+# │   ├── Pastikan tidak ada error / regression                            │
+# │   └── Jika GAGAL → perbaiki kode → ulangi Step 1                      │
+# │                                                                         │
+# │   STEP 3: COMMIT & PUSH KE GITHUB                                       │
+# │   ├── Stage hanya file yang dimaksud (tidak ada file sampah)            │
+# │   ├── Tulis commit message yang jelas & sesuai konvensi proyek          │
+# │   ├── Push ke branch yang benar                                         │
+# │   └── JANGAN commit secrets, credentials, atau file besar               │
+# │                                                                         │
+# │   STEP 4: CI/CD AUTO TEST (GitHub Actions)                              │
+# │   ├── Setelah push, CI/CD akan otomatis menjalankan test                │
+# │   ├── Pantau hasil test di GitHub                                      │
+# │   └── Jika GAGAL → lanjut ke Step 5                                   │
+# │                                                                         │
+# │   STEP 5: ANALISA & PERBAIKI                                            │
+# │   ├── Analisa log error dari CI/CD                                      │
+# │   ├── Identifikasi penyebab kegagalan                                   │
+# │   ├── Perbaiki kode di localhost                                        │
+# │   └── Kembali ke Step 2 (test lokal ulang)                              │
+# │                                                                         │
+# └─────────────────────────────────────────────────────────────────────────┘
+#
+# ATURAN TAMBAHAN:
+# 1. Setiap AI WAJIB membaca file ini sebelum memulai perubahan apa pun
+# 2. DILARANG menambahkan komentar tidak perlu ke file produksi
+# 3. DILARANG membuat dependensi/library baru tanpa persetujuan
+# 4. Setiap perubahan HARUS bisa dijalankan di XAMPP (localhost)
+# 5. Tes lokal HARUS lolos 100% sebelum push
+# 6. Jika CI/CD gagal, penyebab HARUS dianalisa dan diperbaiki
+# 7. Jangan menggunakan emoji di file kecuali diminta
+# 8. Patuhi struktur direktori yang sudah ada
+# ════════════════════════════════════════════════════════════════════════════════════"""
 
 import json
 import re
