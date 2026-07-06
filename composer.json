@@ -2,6 +2,7 @@
     "name": "glamour_makeup/app",
     "description": "Glamour Makeup - MUA Booking Website",
     "type": "project",
+    "license": "MIT",
     "require": {
         "php": ">=8.0"
     },
